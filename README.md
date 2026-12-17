@@ -1,74 +1,59 @@
-# Central de Achados 🛍️
+# Central de Achados
 
-Vitrine independente e responsiva de produtos divulgados por links de afiliados, com foco inicial no **Mercado Livre** e estrutura preparada para integrar a **Shopee** após aprovação e verificação de suas regras.
+Vitrine independente de produtos divulgados por links de afiliados, com foco no Mercado Livre e suporte de cadastro para links da Shopee. Projeto de Lucas Sousa, em evolução.
 
-## Links
-- Site: https://lucas-sousa-dev.github.io/central-de-achados/
-- Repositório: https://github.com/lucas-sousa-dev/central-de-achados
-- Portal relacionado: https://github.com/lucas-sousa-dev/cria-rj
+**Vitrine:** [Central de Achados](https://lucas-sousa-dev.github.io/central-de-achados/)  
+**Cadastro:** [Área administrativa](https://lucas-sousa-dev.github.io/central-de-achados/cadastro.html) (requer conta autorizada)  
+**Projeto relacionado:** [Central de Notícias / Cria RJ](https://github.com/lucas-sousa-dev/cria-rj)
 
-## Funcionalidades implementadas
-- Identidade visual azul e branca, cabeçalho, banner e layout responsivo.
-- Pesquisa por nome, categoria e loja; filtros horizontais.
-- Catálogo externo em `data/products.json`, separado da interface.
-- Nove produtos iniciais do Mercado Livre, com links de afiliados fornecidos anteriormente.
-- Botões de compra com identificação de publicidade e abertura da loja parceira.
-- Espaço para imagem oficial; sem imagem verificada, aparece um ícone ilustrativo com aviso.
-- Sem preços inventados ou descontos fictícios.
+## Funcionalidades implementadas no código
 
-## Como testar no celular
-1. Abra o link do site acima (aguarde alguns minutos após cada commit).
-2. Pesquise por **Motorola** e confira o filtro **Eletrônicos**.
-3. Selecione **Casa e Decoração** e veja se os produtos mudam.
-4. Toque em **Ver produto** e confirme que o anúncio correto abre no Mercado Livre.
-5. Se a página antiga continuar, atualize o navegador.
+- Vitrine responsiva, pesquisa por nome, categoria e loja, filtros e links comerciais identificados.
+- Catálogo estático em `data/products.json` com 14 produtos do Mercado Livre na revisão de 17/12/2026.
+- Consulta complementar à tabela `produtos` no Supabase, filtrando os registros publicados.
+- Página administrativa com login por e-mail e senha no Supabase Auth, checagem de autorização via RPC `eh_admin`, restauração de sessão e logout.
+- Cadastro mediante link e foto/print, com leitura de texto por Tesseract.js, sugestão de categoria, revisão manual e recorte da imagem via Canvas.
+- Upload de JPEG/PNG/WebP (até 5 MB) ao bucket `produtos-imagens` e criação de produto publicado no Supabase.
+- Imagem ou ícone ilustrativo quando não há foto disponível; preços estáticos verificados podem aparecer, mas os itens importados do Supabase direcionam o usuário a consultar o preço na loja.
 
-## Como cadastrar novos produtos
-Edite `data/products.json` e acrescente um objeto ao array `products` com:
-- `id`: identificador único;
-- `title`: nome real do produto;
-- `category`: categoria;
-- `store`: loja parceira;
-- `url`: link de afiliado válido;
-- `icon`: ícone de fallback;
-- `image`: URL HTTPS **somente quando autorizada e verificada**; caso contrário, `null`;
-- `price`: preço verificado ou `null`;
-- `verified`: `true` apenas quando o preço foi confirmado e permanece válido.
+O GitHub Pages foi confirmado no histórico de implantação. A revisão atual verificou a implementação no código, mas não testou login, permissões do banco, upload ou publicação real no serviço externo.
 
-O site carrega esse JSON a cada abertura. Para a Central de Notícias reutilizar o catálogo, a integração deverá ler a mesma fonte e tratar eventuais falhas de carregamento.
+## Como cadastrar produtos
 
-## Situação atual e limites
-- **Publicado via GitHub Pages**, conforme configuração do repositório.
-- A busca atual pesquisa somente os produtos cadastrados; **não pesquisa milhões de anúncios**.
-- **Não há API de Mercado Livre ou Shopee conectada**, nem descoberta automática de produtos, criação automática de links de comissão, atualização de preços ou publicação automática em redes sociais.
-- Imagens reais não foram obtidas ou validadas por uma integração oficial; por isso há placeholders discretos.
-- Links e disponibilidade devem ser revisados periodicamente.
-- O site não processa pagamentos: a compra ocorre nas lojas parceiras.
-- Nunca colocar tokens de API ou senhas no JSON ou em arquivos públicos do GitHub Pages.
+1. Abra `cadastro.html` e autentique-se com uma conta autorizada.
+2. Cole o link do produto e selecione foto/print; confira a identificação e categoria sugeridas.
+3. Recorte a imagem, se necessário, e confirme os dados.
+4. Publique e confira o produto na vitrine.
 
-## Próximas etapas
-1. Validar links e imagens reais via fontes oficiais/autorizadas.
-2. Ampliar catálogo e permitir importação em lote.
-3. Investigar APIs e permissões dos programas de afiliados; automatizar somente o que for autorizado.
-4. Compartilhar o catálogo com a seção de ofertas do portal `cria-rj`.
-5. Gerar artes para WhatsApp e Instagram e estudar agendamento por integrações oficiais.
-6. Incluir monitoramento de links, métricas de cliques e documentação de alterações.
+Use imagens e links autorizados e confirme título, categoria, disponibilidade e validade do link. A leitura automática do print pode falhar ou identificar o produto incorretamente.
 
-## Histórico
-- 2026-11-08: primeira vitrine com catálogo embutido.
-- 2026-11-08: reformulação visual, catálogo JSON externo, filtros, busca e README detalhado.
+Como alternativa, o catálogo estático pode ser editado em `data/products.json`. Cada produto possui `id`, `title`, `category`, `store`, `url`, `icon`, `image`, `price` e `verified`. Use dados reais; preço não verificado deve permanecer nulo ou marcado como não verificado.
 
-## Observações
-A Central de Achados é uma vitrine independente de afiliados. Marcas e plataformas citadas pertencem aos respectivos titulares. Preços, frete e disponibilidade são definidos pelos vendedores.
+## Arquitetura
 
-## Envio simplificado por link (2026-11-08)
-- Foi adicionado à página inicial um campo **Envie um achado com apenas um link**.
-- O usuário cola o link de afiliado e toca em **Copiar para enviar**; o texto fica pronto para colar na conversa com o Jarvis.
-- **Importante:** essa ação NÃO publica o produto automaticamente nem envia dados a servidores. O cadastro é feito posteriormente pelo assistente após conferir os dados possíveis e atualizar `data/products.json` no GitHub.
-- O site aceita links HTTPS de domínios conhecidos do Mercado Livre e Shopee; a validação de domínio não comprova que o link gera comissão.
-- As imagens oficiais continuam pendentes até a identificação exata do anúncio e de uma fonte autorizada. Não substituir por imagem de produto semelhante.
-- Não foi implementada coleta automática de páginas externas no navegador: links curtos e políticas de acesso podem impedir extração confiável de metadados.
+| Arquivo ou serviço | Responsabilidade |
+| --- | --- |
+| `index.html` | Interface pública, filtros e leitura dos catálogos |
+| `cadastro.html` | Formulário, autenticação, OCR, recorte e envio |
+| `data/products.json` | Catálogo estático de referência |
+| Supabase Auth / REST / Storage | Sessão, registros publicados e armazenamento de imagens |
+| GitHub Pages | Hospedagem do frontend estático |
 
-- 2026-11-08: cadastrado produto **Creatina Monohidratada Dark Lab 1 kg**, identificado a partir de print do compartilhamento no WhatsApp. Link de afiliado confirmado pelo usuário. A imagem do print não foi publicada no repositório, pois o conector disponível permite apenas gravação de arquivos de texto; imagem oficial ainda pendente.
+HTML, CSS e JavaScript sem framework, Supabase, Tesseract.js via CDN e Canvas. Para visualizar localmente, sirva os arquivos em HTTP (por exemplo, `python -m http.server 8000`). As funções remotas exigem conexão e configuração do Supabase.
 
-- 2026-11-08: incluído **Baú Traseiro ABS 45 L com encosto**, cor preta, categoria Automotivo e Motopeças, a partir de print do anúncio e link de afiliado `https://meli.la/14uGzgk`. Preço de R$ 340,90 e comissão de 12% eram apenas os valores mostrados no print; não são exibidos como valores atuais. Imagem original ainda pendente.
+## Limitações e pontos de atenção
+
+- A busca abrange somente os itens do catálogo, não todos os anúncios dos marketplaces.
+- Não há API oficial do Mercado Livre ou Shopee conectada para descoberta automática de produtos, atualização de preços, geração de links de comissão ou publicação em redes sociais.
+- A vitrine carrega JSON e Supabase em requisições independentes; é necessário validar a ordem de carregamento, unificação e deduplicação dos catálogos.
+- A proteção real dos dados depende de políticas RLS, Storage e autorização no Supabase; a checagem de acesso na página não substitui essas políticas. Não foi auditada a configuração remota.
+- O site não processa pagamentos; compras ocorrem na loja parceira. Não incluir chaves privadas, service-role, senhas nem tokens de sessão no código ou nos commits.
+- O catálogo de Cria RJ ainda é separado; não existe compartilhamento automático confirmado.
+
+## Próximos passos
+
+Validar permissões de cadastro e upload, corrigir e testar a junção dos catálogos, revisar imagens e links, avaliar APIs oficiais de afiliados e integração entre os projetos.
+
+## Manutenção da documentação
+
+Atualize o `README.md` e o [CHANGELOG.md](CHANGELOG.md) no mesmo commit ou pull request de cada mudança relevante. Diferencie o que está implementado, o que foi testado e o que permanece planejado. Não anuncie funcionalidades pendentes, não exponha credenciais e não crie uma versão de aplicativo apenas por revisar documentação.
